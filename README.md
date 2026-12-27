@@ -3,7 +3,9 @@
 <p align="center"><b>Ferramentas e automações que eu criei por conta própria para resolver problemas.</b><br>
 Hoje são dois programas, o Easy SKU e o WESTSUP. Os dois abrem inteiros dentro do site, já com um exemplo pronto.</p>
 
-<p align="center"><img src="docs/imagens/inicio.webp" width="960" alt="Página inicial do portfólio, com um cartão do Easy SKU e outro do WESTSUP"></p>
+<p align="center"><a href="https://guimaraesfilholuizeduardo-sudo.github.io/portfolio/"><b>Abrir o site</b></a></p>
+
+<p align="center"><a href="https://guimaraesfilholuizeduardo-sudo.github.io/portfolio/"><img src="docs/imagens/inicio.webp" width="960" alt="Página inicial do portfólio, com um cartão do Easy SKU e outro do WESTSUP"></a></p>
 
 Os exemplos são fictícios: os produtos, códigos e textos foram inventados. As fotos são reais, do acervo em domínio público do [Cooper Hewitt, Smithsonian Design Museum](https://www.si.edu/openaccess).
 
