@@ -1,0 +1,26 @@
+[
+ {
+  "texto": "Lavadora de alta pressao 220V",
+  "esperado": "Lavadora de Alta Pressao"
+ },
+ {
+  "texto": "tubo de conexoes",
+  "esperado": "Tubos e Conexoes"
+ },
+ {
+  "texto": "Tubos longos",
+  "esperado": "Tubos e Conexoes"
+ },
+ {
+  "texto": "nada a ver",
+  "esperado": ""
+ },
+ {
+  "texto": "",
+  "esperado": ""
+ },
+ {
+  "texto": "chuveiros e torneiras",
+  "esperado": "Torneiras"
+ }
+]

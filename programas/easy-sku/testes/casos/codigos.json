@@ -1,0 +1,52 @@
+[
+ {
+  "texto": "",
+  "ncm": "",
+  "cest": ""
+ },
+ {
+  "texto": "abc",
+  "ncm": "",
+  "cest": ""
+ },
+ {
+  "texto": "84243010",
+  "ncm": "8424.30.10",
+  "cest": "!! DIGITOS EM EXCESSO [84243010]"
+ },
+ {
+  "texto": "8481.80.11",
+  "ncm": "8481.80.11",
+  "cest": "!! DIGITOS EM EXCESSO [84818011]"
+ },
+ {
+  "texto": "12",
+  "ncm": "!! DIGITOS INSUFICIENTES [12]",
+  "cest": "!! DIGITOS INSUFICIENTES [12]"
+ },
+ {
+  "texto": "123456789",
+  "ncm": "!! DIGITOS EM EXCESSO [123456789]",
+  "cest": "!! DIGITOS EM EXCESSO [123456789]"
+ },
+ {
+  "texto": "2100100",
+  "ncm": "!! DIGITOS INSUFICIENTES [2100100]",
+  "cest": "21.001.00"
+ },
+ {
+  "texto": "21.001.00",
+  "ncm": "!! DIGITOS INSUFICIENTES [2100100]",
+  "cest": "21.001.00"
+ },
+ {
+  "texto": "0101 21 00",
+  "ncm": "0101.21.00",
+  "cest": "!! DIGITOS EM EXCESSO [01012100]"
+ },
+ {
+  "texto": "12345678",
+  "ncm": "1234.56.78",
+  "cest": "!! DIGITOS EM EXCESSO [12345678]"
+ }
+]

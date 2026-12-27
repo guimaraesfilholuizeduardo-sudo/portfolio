@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ececef">
+  <meta name="description" content="Ferramentas e automações criadas por conta própria para resolver problemas. Cada programa abre e funciona no site, com exemplos prontos.">
+  <title>Portfólio de Automações e Ferramentas</title>
+  <link rel="preload" href="css/fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/demos.css">
+  <link rel="icon" href="midia/icone.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="barra-site">
+    <a class="logo" href="#inicio">Luiz Eduardo</a>
+    <a class="voltar" href="#inicio"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="dois" aria-hidden="true"><i></i><i></i></span>Página inicial</a>
+    <nav aria-label="Portfólios"><a href="#easy-sku">Easy SKU</a><a href="#westsup">WESTSUP</a></nav>
+  </header>
+  <main>
+    <div class="vista" id="inicio">
+      <div class="apresenta">
+        <h1>Portfólio de Automações e Ferramentas</h1>
+        <p>Aqui ficam as ferramentas e automações que eu criei por conta própria para resolver problemas. Escolha um portfólio para entrar e abrir o programa.</p>
+      </div>
+      <!-- Um quadradinho por portfólio. Para acrescentar outro: um <li> aqui, uma vista mais abaixo e as cores dele em css/base.css. -->
+      <ul class="portfolios">
+        <li><a class="cartao easy-sku" href="#easy-sku">
+          <canvas id="cena" aria-hidden="true"></canvas>
+          <span class="cartao-topo"><b>Easy SKU</b><span class="entrar">Entrar</span></span>
+          <span class="cartao-frase">Contava os SKUs do dia, da semana e do mês e corrigia as descrições do cadastro.</span>
+        </a></li>
+        <li><a class="cartao westsup" href="#westsup">
+          <img class="moveis" src="midia/westsup-cartao.webp" width="1400" height="957" alt="">
+          <span class="cartao-topo"><b>WESTSUP</b><span class="entrar">Entrar</span></span>
+          <span class="cartao-frase">Onze ferramentas para fotos, medidas, descrições e planilhas de produto.</span>
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="vista" id="vista-easy-sku" hidden>
+    <div class="folha easy-sku">
+    <section class="entrada" id="easy-sku">
+      <h1>Easy SKU</h1>
+      <p class="feito">Eu desenvolvi o Easy SKU para a <b>Telhanorte</b> e usava no meu trabalho lá.</p>
+      <p>Um programa de computador para auxiliar o cadastro e dar a visão dos SKUs: quantos entraram no dia, na semana e no mês, e como a semana deve fechar.</p>
+      <div class="abre"><a class="btn primario grande" href="#programa-easy-sku">Abrir o programa</a><span>Ele funciona aqui no site, com planilhas para ver e baixar. <b>Os exemplos são fictícios:</b> os produtos, códigos e textos foram inventados.</span></div>
+    </section>
+    <section class="projeto">
+      <article id="painel">
+        <div class="frente">
+          <h2>O painel de SKUs</h2>
+          <p>A gente precisava medir quantos SKUs eram cadastrados para saber como estava o fluxo da semana. Isso também dava visão para os gerentes.</p>
+          <a class="btn" href="#programa-easy-sku-cods-livres">Abrir com o exemplo</a>
+        </div>
+        <div data-demo="painel"></div>
+      </article>
+      <article id="descricoes">
+        <div class="frente">
+          <h2>A correção de descrição</h2>
+          <p>A descrição chegava fora do nosso padrão, no mínimo 50 por planilha. Ou a gente devolvia para os assistentes, que falavam com o fornecedor e com o time de compras, ou arrumava uma por uma na mão. O programa ajustava sozinho.</p>
+          <a class="btn" href="#programa-easy-sku-descricao-longa">Abrir com o exemplo</a>
+        </div>
+        <div data-demo="descricao"></div>
+      </article>
+      <article id="outras-easy-sku">
+        <h2>As outras ferramentas do Easy SKU</h2>
+        <ul class="outras" id="lista-easy-sku"></ul>
+        <p class="so-no-computador">Só no computador ele também reabria o último CSV do SAP com um clique, ficava em um ícone ao lado do relógio, mandava avisos e abria junto com o Windows.</p>
+      </article>
+    </section>
+
+    <section class="historia">
+      <p class="numerao"><span>Mais de</span><b id="sete-mil">7.000</b><span>SKUs gerenciados e cadastrados com o Easy SKU</span></p>
+      <div class="texto">
+        <h2>Ele ajudou no meio da correria</h2>
+        <p>Eu trabalhava no cadastro da Telhanorte. O fluxo de cadastro era grande e a gente precisava de agilidade.</p>
+        <p>Quando mudou o sistema onde chegavam as solicitações e as informações de cadastro, a fila aumentou. O Easy SKU foi uma mão na roda para colocar esses cadastros em dia, e funcionava muito bem.</p>
+      </div>
+    </section>
+
+    </div>
+    <a class="outro westsup" href="#westsup"><b>WESTSUP</b><span class="entrar">Ver o outro portfólio</span></a>
+    </div>
+
+    <div class="vista" id="vista-westsup" hidden>
+    <div class="folha westsup">
+    <section class="entrada" id="westsup">
+      <div>
+        <h1>WESTSUP</h1>
+        <p class="feito">Eu desenvolvi o WESTSUP na <b>Westwing</b> e usava no meu trabalho lá.</p>
+        <p>Onze ferramentas em um programa só, para medidas, descrições, planilhas e fotos que antes eram tratadas na mão, item por item. Cada atraso da rotina virou uma ferramenta.</p>
+        <div class="abre"><a class="btn primario grande" href="#programa-westsup">Abrir o programa</a><span>Ele funciona aqui no site, com fotos e planilhas para ver e baixar. <b>Os exemplos são fictícios:</b> os produtos, códigos e textos foram inventados.</span></div>
+      </div>
+      <img src="midia/westsup-larga.webp" width="2400" height="960" alt="">
+    </section>
+    <section class="projeto">
+      <article id="fotos">
+        <div class="frente">
+          <h2>Fotos e Vistas</h2>
+          <p>As fotos precisavam de fundo branco, produto no centro e todas do mesmo tamanho, e a cor tinha de bater com a da planilha. Eu estimo uns 2 minutos por foto na mão.</p>
+          <a class="btn" href="#programa-westsup-fotos">Abrir com o exemplo</a>
+        </div>
+        <div data-demo="fotos"></div>
+      </article>
+      <article id="outras-westsup">
+        <h2>As outras ferramentas do WESTSUP</h2>
+        <ul class="pecas" id="lista-westsup"></ul>
+      </article>
+    </section>
+    </div>
+    <a class="outro easy-sku" href="#easy-sku"><b>Easy SKU</b><span class="entrar">Ver o outro portfólio</span></a>
+    </div>
+
+    <!-- Os programas inteiros. A moldura é criada na primeira vez que alguém abre (js/programas.js). -->
+    <div class="vista programa" id="programa-easy-sku" data-titulo="Programa Easy SKU" hidden></div>
+    <div class="vista programa" id="programa-westsup" data-titulo="Programa WESTSUP" hidden></div>
+  </main>
+  <footer class="rodape"><p>Projeto pessoal, sem vínculo oficial com a Telhanorte ou a Westwing. Os produtos, códigos e textos dos exemplos são inventados. As fotos são do acervo do Cooper Hewitt, Smithsonian Design Museum, em domínio público.</p><a href="#inicio">Todos os portfólios</a></footer>
+  <script type="module" src="js/portfolio.js"></script>
+</body>
+</html>

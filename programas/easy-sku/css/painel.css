@@ -1,0 +1,26 @@
+/* Peças do painel e dos gráficos, usadas no programa e na apresentação. */
+.linha { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.linha.entre { justify-content: space-between; }
+.pilha { display: flex; flex-direction: column; gap: 14px; }
+.dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; }
+.suave { color: var(--suave); }
+.quadro { background: var(--papel); border: 1px solid var(--linha); border-radius: 16px; padding: 20px 22px; min-width: 0; }
+.quadro > h2, .quadro > .linha > h2, .quadro > .linha > h3 { font-size: 19px; font-weight: 620; letter-spacing: -.01em; }
+
+.painel-geral { display: flex; flex-direction: column; gap: 16px; font-size: 16px; }
+.numeros-do-painel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.numeros-do-painel > div { background: var(--papel); border: 1px solid var(--linha); border-radius: 16px; padding: 18px 22px 15px; min-width: 0; }
+.numeros-do-painel dt { font-weight: 550; } .numeros-do-painel dd { margin: 0; }
+.numeros-do-painel .valor-grande { font-size: clamp(42px, 4.6vw, 66px); font-weight: 680; font-stretch: 86%; letter-spacing: -.03em; line-height: 1; padding-top: .14em; font-variant-numeric: tabular-nums; }
+.numeros-do-painel .sub { color: var(--suave); font-size: 15px; }
+.numeros-do-painel .do-dia { background: var(--amarelo); border-color: var(--amarelo); color: var(--sobre-amarelo); } .do-dia .sub { color: inherit !important; }
+.painel-geral .dupla { align-items: stretch; }
+.conta-previsao { color: var(--suave); }
+
+.grafico { display: block; } .area-grafico { overflow-x: auto; min-height: 40px; }
+.grafico .linha { stroke: var(--linha); } .grafico .chao { stroke: var(--linha-forte); } .grafico .alvo { fill: transparent; }
+.grafico .barra { fill: var(--barra); } .grafico .pico .barra, .grafico .ponto:hover .barra { fill: var(--barra-pico); }
+.grafico .previsto { fill: var(--azul-claro); stroke: var(--barra); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.grafico text { fill: var(--suave); font: 13px var(--letra); } .grafico .rotulo { fill: var(--tinta); } .grafico .valor { fill: var(--tinta); font-weight: 600; font-size: 14px; }
+.dica-grafico { position: fixed; z-index: 60; pointer-events: none; background: var(--tinta); color: var(--papel); padding: 7px 12px 5px; border-radius: 8px; font-size: 14px; max-width: 320px; }
+@media (max-width: 900px) { .numeros-do-painel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .numeros-do-painel > div { padding: 14px 16px 11px; } .painel-geral { gap: 12px; } .quadro { padding: 16px; } .dupla { gap: 12px; } }

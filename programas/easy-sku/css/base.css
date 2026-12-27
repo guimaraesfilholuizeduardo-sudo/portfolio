@@ -1,0 +1,40 @@
+/* Cores, letra e peças comuns à apresentação e ao programa. O amarelo é sempre o SKU cadastrado; o azul é o que dá para clicar. */
+@font-face { font-family: "Anek Latin"; src: url("../../../css/fontes/anek-latin.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
+:root {
+  color-scheme: light;
+  --fundo: #f1f5fb; --papel: #ffffff; --campo: #ffffff; --faixa: #f1f5fb; --tinta: #17213b; --suave: #55637f; --linha: #dfe6f1; --linha-forte: #8391aa;
+  --ceu: #dfe9fb; --ceu-fim: #f4f8ff;
+  --azul: #1f5fe0; --azul-escuro: #174ab2; --azul-claro: #e3ecfd; --amarelo: #ffd21f; --sobre-amarelo: #17213b;
+  --ok: #17713f; --ok-fundo: #dff3e6; --erro: #b3261e; --erro-fundo: #fbe3e1; --alerta: #7d4f00; --alerta-fundo: #fff2d0;
+  --barra: #2a6fdb; --barra-pico: #174ea6;
+  --letra: "Anek Latin", system-ui, "Segoe UI", sans-serif; --mono: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #0f1728; --papel: #172136; --campo: #101a2e; --faixa: #1d2942; --tinta: #edf1f9; --suave: #aab7cf; --linha: #2a3753; --linha-forte: #6b7b99;
+  --ceu: #0c1424; --ceu-fim: #15203a;
+  --azul: #6b9dfa; --azul-escuro: #8fb5ff; --azul-claro: #1f3158;
+  --ok: #72d39a; --ok-fundo: #143626; --erro: #ff9d94; --erro-fundo: #43201f; --alerta: #ffcf66; --alerta-fundo: #3d2f10;
+  --barra: #4f8bef; --barra-pico: #9dc0ff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 16px/1.45 var(--letra); }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+::selection { background: var(--amarelo); color: var(--sobre-amarelo); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 7px 16px 5px; border: 1px solid var(--linha-forte); border-radius: 10px; background: var(--papel); font-weight: 550; line-height: 1.2; text-decoration: none; color: var(--tinta); cursor: pointer; }
+.btn:hover { background: var(--azul-claro); border-color: var(--azul); }
+.btn.primario { background: var(--azul); border-color: var(--azul); color: #fff; }
+.btn.primario:hover { background: var(--azul-escuro); border-color: var(--azul-escuro); }
+[data-tema="escuro"] .btn.primario { color: #0a1120; }
+.btn.leve { border-color: transparent; background: none; color: var(--azul); padding-inline: 8px; }
+.btn.leve:hover { background: var(--azul-claro); }
+.btn:disabled { opacity: .5; cursor: default; pointer-events: none; }
+
+.icone { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

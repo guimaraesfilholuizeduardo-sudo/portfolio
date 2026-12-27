@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-luiz-eduardo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "teste": "node programas/easy-sku/testes/paridade/rodar.mjs",
+    "teste:navegador": "node testes/navegador/telas.mjs",
+    "teste:previa": "node testes/navegador/previa.mjs",
+    "teste:easy-sku": "node programas/easy-sku/testes/navegador/telas.mjs",
+    "teste:westsup": "node programas/westsup/testes/exemplos.mjs"
+  }
+}
