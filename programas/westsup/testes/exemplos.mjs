@@ -100,6 +100,20 @@ if (!process.env.SO) {
   await colar(1, "20"); certo("a segunda medida não tira a primeira", (await valores()).join("|") === "10|20||"); await colar(2, "30"); await gerar();
   await p.locator(".subaba").nth(1).click(); await pg.waitForTimeout(600);
   const modo2 = await valores(); certo("o Modo 2 fica com o que veio do Modo 1", /10 cm.*20 cm/.test(modo2[0]) && modo2[0].split("\n").length === 1 && /10/.test(modo2[1]));
+  // com a internet lenta, o botão espera as fotos do exemplo, e quem começa com o próprio dado não espera
+  const lento = await abrirSite({ largura: 1440, altura: 860 }), q = lento.pg.locator(".painel.ativo"), rodar = q.getByRole("button", { name: "Renomear imagens", includeHidden: true });
+  let soltarFotos; const fotos = new Promise((ok) => { soltarFotos = ok; });
+  await lento.pg.route("**/midia/exemplos/**", async (r) => { await fotos; await r.continue(); });
+  await lento.pg.evaluate(() => { location.hash = "renomear"; }); await lento.pg.waitForFunction(() => document.querySelector(".painel.ativo textarea")?.value);
+  certo("o botão espera as fotos do exemplo", await rodar.evaluate((b) => b.inert) && await q.locator(".espera-exemplo").count() === 1);
+  soltarFotos(); await q.locator(".espera-exemplo").waitFor({ state: "detached" }); await rodar.click();
+  const aviso = lento.pg.locator(".fundo-dialogo"); await aviso.waitFor(); const dito = await aviso.innerText();
+  certo("com as fotos, o botão roda sem pedir a pasta", /serão copiadas/.test(dito)); await aviso.getByRole("button", { name: "Não" }).click();
+  await lento.pg.unroute("**/midia/exemplos/**"); await lento.pg.route("**/midia/exemplos/**", () => {});   // estas nunca chegam
+  await lento.pg.evaluate(() => { location.hash = "subir"; }); await q.locator(".espera-exemplo").waitFor();
+  await q.locator("textarea").first().click(); await lento.pg.keyboard.type("MEU-1");
+  certo("quem digita antes das fotos não espera", await q.locator(".espera-exemplo").count() === 0 && await q.locator(".btn.primario").first().evaluate((b) => !b.inert));
+  await lento.fechar();
 }
 console.log("erros:", erros.length ? erros : "nenhum", "| falhas:", falhas);
 await fechar();

@@ -4,6 +4,7 @@
 import { el, botao } from "./dom.js";
 import { GUIA } from "../guia.js";
 import { mostrarAviso } from "./dialogos.js";
+import { vigiarExemplo } from "../exemplos/na_ferramenta.js";
 
 let contador = 0;
 export function cartaoDoGuia(nome, tela) {
@@ -40,11 +41,12 @@ export function cartaoDoGuia(nome, tela) {
   }
   // a ferramenta abre com o exemplo pronto, e cada subaba também, na primeira vez em que aparece
   const vistas = new Set();
-  function encher() {
+  async function encher() {
     if (vistas.has(atual)) return;
     vistas.add(atual);
-    const sub = g.subs?.[atual];
-    comExemplo((janela) => janela.mostrarNaFerramenta(nome, tela, sub));
+    const sub = g.subs?.[atual], parte = (sub && tela.querySelectorAll(".conteudo-subaba")[atual]) || tela, soltar = vigiarExemplo(parte);
+    await comExemplo((janela) => janela.mostrarNaFerramenta(nome, tela, sub, parte));
+    soltar();
   }
   setTimeout(encher);   // a tela ainda vai entrar na página
   return el("section.guia-aba", { "aria-label": `O que faz: ${nome}` },

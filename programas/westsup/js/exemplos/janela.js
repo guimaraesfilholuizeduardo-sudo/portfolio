@@ -3,7 +3,6 @@
 import { el, botao } from "../ui/dom.js";
 import { GUIA, porExtenso } from "../guia.js";
 import { EXEMPLOS } from "./dados.js";
-import { vigiarExemplo } from "./na_ferramenta.js";
 import { abrirPlanilha } from "../ui/planilha.js";
 import { criarXlsx } from "../nucleo/xlsx.js";
 import { baixar, criarZip } from "../nucleo/zip.js";
@@ -13,11 +12,11 @@ const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)");
 
 /** sub: a explicação da subaba aberta (guia.js, "subs"), nas ferramentas que têm subabas. */
 const exemploDe = (nome, sub) => { const g = { ...GUIA[nome], ...sub }; return [g, EXEMPLOS[g.ex || g.id](g)]; };
-export function mostrarNaFerramenta(nome, tela, sub) {
-  const partes = tela.querySelectorAll(".conteudo-subaba"), parte = partes[GUIA[nome].subs?.indexOf(sub)] || tela;
+export function mostrarNaFerramenta(nome, tela, sub, parte) {
+  if (parte.dataset.mexida) return;   // a pessoa começou antes de o exemplo chegar
   // a pessoa já usou a ferramenta, e o que ela fez chegou até aqui (do Modo 1 para o Modo 2, por exemplo)
   if (tela.querySelector("[data-mexida]") && [...parte.querySelectorAll("textarea")].some((t) => t.value)) return;
-  vigiarExemplo(parte);
+  parte.dataset.exemplo = "sim";
   return exemploDe(nome, sub)[1].naFerramenta?.(tela);
 }
 

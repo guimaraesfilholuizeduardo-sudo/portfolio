@@ -152,7 +152,8 @@ dialog.exemplo[open] { display: flex; flex-direction: column; animation: sobe .4
 .fotos-icone { flex: none; width: 34px; height: 34px; border-radius: 8px; background: radial-gradient(circle at 25px 10px, #fff 3px, transparent 3.5px), linear-gradient(135deg, transparent 50%, #fff 50.5%) 3px 14px / 14px 14px no-repeat, var(--primario); clip-path: inset(0 round 8px); }
 .ex-excel > div { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 16px; padding: 8px 10px 8px 14px; min-width: 0; }
 .ex-excel p { flex: 1; min-width: 0; margin: 0 6px; } .ex-excel b { display: block; font-weight: 600; color: var(--titulo); } .ex-excel small { display: block; font-size: 13px; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ex-excel .btn { flex: none; min-height: 40px; border-radius: 99px; padding: 0 16px; } .btn:disabled { opacity: .5; cursor: default; }
+.ex-excel .btn { flex: none; min-height: 40px; border-radius: 99px; padding: 0 16px; } .btn:disabled, .btn[inert] { opacity: .5; cursor: default; }
+.espera-exemplo { align-self: center; margin-left: 10px; font-size: 14px; color: var(--suave); }
 dialog.janela-planilha { width: min(1320px, calc(100vw - 32px)); max-width: none; height: min(880px, calc(100dvh - 32px)); max-height: none; padding: 0; border: 0; border-radius: 22px; background: var(--fundo); color: var(--texto); overflow: hidden; }
 dialog.janela-planilha::backdrop { background: rgb(10 53 41 / .55); }
 dialog.janela-planilha[open] { display: flex; flex-direction: column; animation: sobe .35s var(--curva); }

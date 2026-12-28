@@ -1,4 +1,5 @@
 // Põe o exemplo dentro da ferramenta usando os campos e botões dela, como a pessoa faria.
+import { el } from "../ui/dom.js";
 import { Pasta, emprestarPasta } from "../nucleo/arquivos.js";
 
 export const baixar = async (nome) => {
@@ -13,21 +14,28 @@ export const clicar = (raiz, texto) => [...raiz.querySelectorAll("button")].find
 export const gerarNaTela = (raiz) => raiz.querySelector(".btn.primario").click();
 
 /** O primeiro dado da pessoa (texto, pasta ou arquivo) tira o exemplo desta parte da ferramenta, com os botões de limpar
- * dela, para os dois não se misturarem. data-mexida diz que a pessoa já usou esta parte. */
+ * dela, para os dois não se misturarem. data-mexida diz que a pessoa já usou esta parte.
+ * Enquanto o exemplo não chega, o botão que roda a ferramenta espera. Devolve a função que solta o botão. */
 export function vigiarExemplo(parte) {
   const parar = new AbortController(), aVista = () => parte.offsetParent;
+  const botoes = [...parte.querySelectorAll(".btn.primario")], espera = el("span.espera-exemplo", { role: "status" }, "Carregando o exemplo…");
+  botoes.forEach((b) => { b.inert = true; });   // inert segura só a pessoa: o clique do próprio exemplo passa
+  botoes.at(-1)?.after(espera);
+  const soltar = () => { espera.remove(); botoes.forEach((b) => { b.inert = false; }); };
+  const mexer = () => { parte.dataset.mexida = "sim"; soltar(); };
   const largar = () => {
     if (!aVista()) return;
     parar.abort();
-    parte.dataset.mexida = "sim";
-    for (const b of parte.querySelectorAll("button")) if (/^Limpar( campos| colunas?| lista| vitrine)?$/.test(b.textContent)) b.click();
+    mexer();
+    if (parte.dataset.exemplo) for (const b of parte.querySelectorAll("button")) if (/^Limpar( campos| colunas?| lista| vitrine)?$/.test(b.textContent)) b.click();
   };
   const ouvir = (evento, fazer) => document.addEventListener(evento, fazer, { capture: true, signal: parar.signal });   // antes de a ferramenta receber
   ouvir("dado-proprio", largar);
   ouvir("change", (e) => { if (e.target.type === "file") largar(); });
   ouvir("drop", (e) => { if (e.dataTransfer?.files.length) largar(); });
   ouvir("paste", (e) => { if (e.clipboardData?.files.length) largar(); });
-  parte.addEventListener("input", (e) => { if (e.inputType) parte.dataset.mexida = "sim"; });   // só quem digita ou cola tem inputType
+  parte.addEventListener("input", (e) => { if (e.inputType) mexer(); });   // só quem digita ou cola tem inputType
+  return soltar;
 }
 
 /** Escolhe nos botões "Selecionar" as pastas do exemplo. fotos: [["pasta/nome.jpg", arquivo do acervo]].
